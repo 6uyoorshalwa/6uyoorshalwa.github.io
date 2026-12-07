@@ -201,6 +201,13 @@ textarea,input[type=text],input[type=number]{width:100%;font:inherit;font-size:1
 .imp.warm{border-inline-start-color:var(--gold)}.imp.hot{border-inline-start-color:var(--coral);background:light-dark(#fff3f1,#2f0f16)}.imp.done{opacity:.6}
 .imp .k{font-size:14px;font-weight:800;color:var(--mute)}.imp h3{margin:2px 0 4px;font-size:20px}
 .imp .big{font-size:clamp(24px,4vw,30px);font-weight:800;color:var(--wt);line-height:1.35}.imp.hot .big{color:var(--coralT)}
+.smine{margin:6px 0 12px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--gold);font-size:18px;font-weight:700}.smine:empty{display:none}
+.smine.ok{border-inline-start-color:var(--ok)}.smine.warn{border-inline-start-color:var(--coralT);color:var(--coralT)}.smine b{font-size:24px}
+.sboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700}
+.srow .fire{margin-inline-start:auto;font-size:20px;font-weight:800;color:var(--wt)}.srow.z{opacity:.6}.srow .sm{width:100%}
+.sday h3{margin:22px 0 14px;font-size:20px;color:var(--wt)}
+.nav a.risk::after{content:" ⚠️"}
 .kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:6px}
 .kit{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:16px;padding:16px}
 .kit.full{border-inline-start-color:var(--ok)}.kit.full .bar i{background:var(--ok)}
@@ -285,7 +292,7 @@ textarea,input[type=text],input[type=number]{width:100%;font:inherit;font-size:1
     </div>
   </div>
 </header>
-<nav class="nav" aria-label="أقسام الموقع"><a href="#birds">طيور شلوى</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#imp-s" class="priv" hidden>المهم ⏰</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#sched-s" class="priv" hidden>الجدول</a><a href="#jokes">ذبات الشهر</a><a href="#poetry">بيت الشعر</a><a href="#pics">صور السنة</a><a href="#outs-s" class="priv" hidden>الطلعات</a><a href="#kitty-s" class="priv" hidden>القطة 💰</a><a href="#admin-s" class="admonly" hidden>الإدارة</a><a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="margin-inline-start:auto">انستقرام @6uyoor_shalwa</a></nav>
+<nav class="nav" aria-label="أقسام الموقع"><a href="#birds">طيور شلوى</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#imp-s" class="priv" hidden>المهم ⏰</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#sched-s" class="priv" hidden>الجدول</a><a href="#streak-s" class="priv" hidden>الستريك 🔥</a><a href="#jokes">ذبات الشهر</a><a href="#poetry">بيت الشعر</a><a href="#pics">صور السنة</a><a href="#outs-s" class="priv" hidden>الطلعات</a><a href="#kitty-s" class="priv" hidden>القطة 💰</a><a href="#admin-s" class="admonly" hidden>الإدارة</a><a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="margin-inline-start:auto">انستقرام @6uyoor_shalwa</a></nav>
 
 <section class="band" id="birds" data-page="birds"><div class="wrap">
   <h2>تعرّف على طيور شلوى</h2>
@@ -368,6 +375,22 @@ textarea,input[type=text],input[type=number]{width:100%;font:inherit;font-size:1
     <button class="go btn" type="submit">نزّل القطة</button>
   </form>
   <div class="msg" id="kmsg" role="status" style="color:var(--mute)"></div>
+</div></section>
+
+<section class="band priv" id="streak-s" data-page="streak-s" hidden><div class="wrap">
+  <h2>الستريك 🔥</h2>
+  <p class="note">صوّر صورة كل يوم وكبّر نارك. إذا فات يوم بدون صورة تطفى النار وترجع من الصفر. <span class="sm">(اليوم يقفل 12 الليل بتوقيت السعودية، والساعة 9 يجيك إيميل إذا ما صوّرت)</span></p>
+  <div class="smine" id="smine" role="status"></div>
+  <form class="pane" id="sform" hidden>
+    <label for="sfile">صورة اليوم 📸</label><input id="sfile" type="file" accept="image/*" required>
+    <label for="scap">وش فيها؟ <span class="sm">(اختياري)</span></label><input id="scap" type="text" maxlength="120">
+    <button class="go btn" type="submit">ارفع صورة اليوم</button>
+  </form>
+  <div class="msg" id="smsg" role="status" style="color:var(--mute)"></div>
+  <h2 style="margin-top:26px;font-size:22px">نار الطيور</h2>
+  <div class="sboard" id="sboard"></div>
+  <div class="corkboard" style="margin-top:22px"><div id="sdays"></div></div>
+  <button type="button" class="go btn" id="smore" style="width:auto;padding-inline:22px">اعرض أيام أقدم</button>
 </div></section>
 
 <section class="band" id="jokes" data-page="jokes"><div class="wrap">
@@ -671,7 +694,7 @@ function renderFlock(){
   $("people").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i],P=Object.values(prog[i]||{}),own=profiles[i]&&okPic(profiles[i].photo)?profiles[i].photo:PICS[i],face=faceCss(i,88);
     const bio=(profiles[i]&&profiles[i].bio)||"";
     return `<article class="pc" id="p${i}" data-i="${i}"><div class="face"${face} aria-hidden="true">${f||own?"":"🐦"}</div>
-      <h3>${esc(n)}</h3>${NICK[i]?`<span class="badge">${esc(NICK[i])}</span>`:""}${PRIDE.filter(p=>p[0]===i).map(p=>`<span class="badge gold">🏅 ${esc(p[1])}</span>`).join("")}${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
+      <h3>${esc(n)}</h3>${sRun(i).n?`<span class="badge gold">🔥 ${sRun(i).n}</span>`:""}${NICK[i]?`<span class="badge">${esc(NICK[i])}</span>`:""}${PRIDE.filter(p=>p[0]===i).map(p=>`<span class="badge gold">🏅 ${esc(p[1])}</span>`).join("")}${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
       <div class="stat">قال ${jokes.filter(j=>j.who===i).length} ذبة</div>
       ${inn?`<details class="keep st" data-key="st${i}"${openD.has("st"+i)?" open":""}><summary>📊 إحصائياته</summary><ul>
         <li>حضّر الشباب ${rows.filter(r=>r.idx===i).length} مرة</li>
@@ -854,7 +877,7 @@ function route(){let h=decodeURIComponent(location.hash.slice(1))||"birds",ancho
   seen(h);if(anchor&&$(anchor))$(anchor).scrollIntoView({block:"center"});else scrollTo(0,0)}
 addEventListener("hashchange",route);
 // «جديد» على الأقسام اللي نزل فيها شي من آخر زيارة
-const FEEDS={"imp-s":()=>imps,"kitty-s":()=>kits,jokes:()=>jokes,poetry:()=>poems,pics:()=>pics,"outs-s":()=>outs};
+const FEEDS={"streak-s":()=>strk,"imp-s":()=>imps,"kitty-s":()=>kits,jokes:()=>jokes,poetry:()=>poems,pics:()=>pics,"outs-s":()=>outs};
 const getSeen=k=>{try{return +localStorage.getItem("seen:"+k)||0}catch(e){return 0}};
 function seen(k){if(!FEEDS[k])return;try{localStorage.setItem("seen:"+k,Date.now())}catch(e){}badges()}
 function badges(){for(const k in FEEDS){const a=document.querySelector(`.nav a[href="#${k}"]`);if(!a)continue;a.dataset.label=a.dataset.label||a.textContent;
@@ -863,7 +886,7 @@ function badges(){for(const k in FEEDS){const a=document.querySelector(`.nav a[h
 // تنبيهات المتصفح وقت ما الموقع أو التطبيق مفتوح
 const T0=Date.now(),told=new Set();
 function notifyNew(){if(!("Notification" in window)||Notification.permission!=="granted"||mine===null)return;
-  const L=[...jokes.map(x=>["ذبة جديدة 😂",x.text,"#jokes",x]),...poems.map(x=>["قصيدة جديدة في بيت الشعر",x.text.split("\n")[0],"#poetry",x]),...outs.map(x=>["طلعة جديدة: "+x.title,fmt(x.date)+" "+x.time,"#outs-s",x]),...Object.values(msgs).map(x=>["رسالة من "+nm(x.by)+(x.to===-1?" للكل":""),x.text,"#",x]),...kits.map(x=>["قطة جديدة: "+x.title,"على كل واحد "+x.amount+" ريال","#kitty-s",x]),...imps.map(x=>["مهم: "+x.kind+" — "+x.title,fmt(x.date)+(x.time?" "+x.time:""),"#imp-s",x])];
+  const L=[...jokes.map(x=>["ذبة جديدة 😂",x.text,"#jokes",x]),...poems.map(x=>["قصيدة جديدة في بيت الشعر",x.text.split("\n")[0],"#poetry",x]),...outs.map(x=>["طلعة جديدة: "+x.title,fmt(x.date)+" "+x.time,"#outs-s",x]),...Object.values(msgs).map(x=>["رسالة من "+nm(x.by)+(x.to===-1?" للكل":""),x.text,"#",x]),...kits.map(x=>["قطة جديدة: "+x.title,"على كل واحد "+x.amount+" ريال","#kitty-s",x]),...imps.map(x=>["مهم: "+x.kind+" — "+x.title,fmt(x.date)+(x.time?" "+x.time:""),"#imp-s",x]),...strk.map(x=>["صورة ستريك جديدة 🔥 "+x.n,x.cap||"صورة اليوم","#streak-s",x])];
   for(const [t,b,h,x] of L){if(x.at>T0&&x.by!==mine&&!told.has(x.id)){told.add(x.id);
     const o={body:(who(x.by))+": "+String(b).slice(0,90),icon:"https://mova-ai1.github.io/tuyoor-shalwa/icon-192.png",data:location.origin+location.pathname+h};
     if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o));else try{new Notification(t,o)}catch(e){}}}}
@@ -882,8 +905,43 @@ $("mform").onsubmit=async e=>{e.preventDefault();if(!FB||!admin)return;const em=
 $("mlist").onclick=async e=>{const b=e.target.closest("[data-mrm]");if(!b||!FB||!admin)return;
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية";return}
   try{await FB.deleteDoc(FB.doc(fsdb,"members",b.dataset.mrm))}catch(err){$("mmsg").textContent="ما انشال، جرّب مرة ثانية."}};
+// ---- الستريك: صورة كل يوم، والنار تكبر لين يفوت يوم (اليوم بتوقيت السعودية) ----
+const DN=()=>Math.floor((Date.now()+108e5)/864e5),dnDate=n=>new Date(n*864e5).toISOString().slice(0,10);
+let strk=[],sWin=7,subStreak=()=>{};
+// n محفوظ مع كل صورة (والقواعد تتأكد إنه = نار أمس + 1)، فنارك الحين هي صورة اليوم أو أمس
+const sRun=i=>{const d=DN(),t=strk.find(s=>s.by===i&&s.dn===d)||strk.find(s=>s.by===i&&s.dn===d-1);return {n:t?t.n:0,today:!!t&&t.dn===d}};
+function renderStreak(){const d=DN(),bird=mine!==null&&mine!==STAFF,r=bird?sRun(mine):null,box=$("smine");
+  $("sform").hidden=!bird;$("sform").querySelector("button").textContent=r&&r.today?"غيّر صورة اليوم":"ارفع صورة اليوم";
+  if(r){const ms=(d+1)*864e5-108e5-Date.now(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);
+    box.className="smine"+(r.today?" ok":r.n?" warn":"");
+    box.innerHTML=r.today?`🔥 <b>${r.n}</b> ${r.n===1?"يوم":"أيام"} ورا بعض — صوّرت اليوم ✅ كفو`:r.n?`⚠️ نارك 🔥 <b>${r.n}</b> بتطفى بعد ${h} ساعة و${m} دقيقة. صوّر الحين!`:"ما عندك نار لين الحين. صوّر اليوم وابدأ 🔥"}
+  else box.innerHTML="";
+  const a=document.querySelector('.nav a[href="#streak-s"]');if(a)a.classList.toggle("risk",!!(r&&r.n&&!r.today));
+  $("sboard").innerHTML=BIRDS.map((n,i)=>({i,...sRun(i)})).sort((a,b)=>b.n-a.n||b.today-a.today||a.i-b.i).map(b=>`<div class="srow${b.n?"":" z"}"><span>${esc(nm(b.i))}</span><span class="fire">${b.n?"🔥 "+b.n:"—"}</span>${b.today?`<span class="sm" style="color:var(--ok)">✅ صوّر اليوم</span>`:b.n?`<span class="sm" style="color:var(--coralT)">⏳ لين الحين ما صوّر اليوم</span>`:""}</div>`).join("");
+  const days=[...new Set(strk.map(s=>s.dn))].sort((a,b)=>b-a);
+  $("sdays").innerHTML=days.map(n=>{const L=strk.filter(s=>s.dn===n&&okPic(s.th)).sort((a,b)=>a.at-b.at);
+    return `<div class="sday"><h3>${n===d?"اليوم":n===d-1?"أمس":esc(fmt(dnDate(n)))} <span class="sm">(${L.length} ${L.length>2&&L.length<11?"صور":"صورة"})</span></h3><div class="photos">${L.map(s=>`<figure class="ph"><img src="${esc(s.th)}" alt="صورة ${esc(nm(s.by))}" data-sfull="${esc(s.id)}" loading="lazy"><figcaption>${s.cap?`<span class="cap">${esc(s.cap)}</span>`:""}<span class="by">${esc(nm(s.by))} · 🔥 ${s.n}</span>${admin||(s.by===mine&&n===d)?`<div class="acts"><button type="button" class="x" data-srm="${esc(s.id)}">امسح</button></div>`:""}</figcaption></figure>`).join("")}</div></div>`}).join("")||`<p class="empty">ما أحد صوّر لين الحين، كن الأول 📸</p>`;
+  $("smore").hidden=!bird&&mine===null;
+  if(r&&r.n&&!r.today&&(d+1)*864e5-108e5-Date.now()<4*36e5)streakAlarm(r.n)}
+// تنبيه بالمتصفح مرة وحدة باليوم، آخر 4 ساعات قبل ما تطفى (والإيميل من حساب الإشراف الساعة 9)
+function streakAlarm(n){if(!("Notification" in window)||Notification.permission!=="granted")return;const k="salarm:"+DN();try{if(localStorage.getItem(k))return;localStorage.setItem(k,1)}catch(e){return}
+  const o={body:`نارك 🔥 ${n} بتطفى الساعة 12. صوّر الحين!`,icon:"icon-192.png",data:location.origin+location.pathname+"#streak-s"};
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(g=>g.showNotification("الستريك بيروح ⚠️",o));else try{new Notification("الستريك بيروح ⚠️",o)}catch(e){}}
+setInterval(renderStreak,60000);
+$("smore").onclick=()=>{sWin+=7;subStreak()};
+$("sform").onsubmit=async e=>{e.preventDefault();if(!FB||mine===null||mine===STAFF)return;const f=$("sfile").files[0];if(!f){$("smsg").textContent="اختر صورة أول.";return}
+  $("smsg").textContent="جاري رفع صورة اليوم…";
+  try{const d=DN(),id=d+"_"+mine,y=strk.find(s=>s.by===mine&&s.dn===d-1),img=await shrink(f,1080),th=await shrink(f,360);
+    const b=FB.writeBatch(fsdb);b.set(FB.doc(fsdb,"streak",id),{dn:d,by:mine,n:y?y.n+1:1,th,cap:$("scap").value.trim().slice(0,120),at:Date.now()});b.set(FB.doc(fsdb,"streakimg",id),{img});await b.commit();
+    $("sfile").value="";$("scap").value="";$("smsg").textContent=`انرفعت 🔥 ${y?y.n+1:1}`}
+  catch(err){$("smsg").textContent="ما انرفعت، جرّب مرة ثانية."}};
+$("sdays").onclick=async e=>{const z=e.target.closest("[data-sfull]");
+  if(z){$("dlgImg").src=z.src;$("dlg").showModal();try{const s=await FB.getDoc(FB.doc(fsdb,"streakimg",z.dataset.sfull));if(s.exists()&&okPic(s.data().img))$("dlgImg").src=s.data().img}catch(err){}return}
+  const b=e.target.closest("[data-srm]");if(!b||!FB||mine===null)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية";return}
+  try{const w=FB.writeBatch(fsdb);w.delete(FB.doc(fsdb,"streakimg",b.dataset.srm));w.delete(FB.doc(fsdb,"streak",b.dataset.srm));await w.commit()}catch(err){$("smsg").textContent="ما انمسحت، جرّب مرة ثانية."}};
 let myEmail="";
-const renderAll=()=>{renderFlock();renderCheck();renderJokes();renderPoems();renderPics();renderOuts();badges();notifyNew()};
+const renderAll=()=>{renderFlock();renderStreak();renderCheck();renderJokes();renderPoems();renderPics();renderOuts();badges();notifyNew()};
 for(const id of ["jlist","jworst","polist","plist"])$(id).onclick=async e=>{
   const cr=e.target.closest("[data-cmrm]");if(cr){if(!FB||mine===null)return;if(cr.dataset.sure){try{await FB.deleteDoc(FB.doc(fsdb,"comments",cr.dataset.cmrm))}catch(err){}}else{cr.dataset.sure=1;cr.textContent="متأكد؟"}return}
   const z=e.target.closest("[data-z]");if(z){$("dlgImg").src=z.src;$("dlg").showModal();return}
@@ -958,10 +1016,13 @@ render();sched();renderAll();route();
     $("adm").hidden=!admin;$("login").hidden=!!u;$("acct").hidden=!u;$("acctName").textContent=u?(mine!==null?nm(mine):(u.email||"")):"";
     subs.forEach(f=>f());subs=[];gate();route();
     msgSubs.forEach(f=>f());msgSubs=[];msgs={};renderMsgs();
-    if(mine===null){rows=[];prog={};outs=[];imps=[];kits=[];renderImps();renderKits();render();sched();renderAll();$("msg").textContent=u?"مانت بطير شلوى، صرّف نفسك.":"سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
+    if(mine===null){rows=[];prog={};outs=[];imps=[];kits=[];strk=[];subStreak=()=>{};renderImps();renderKits();render();sched();renderAll();$("msg").textContent=u?"مانت بطير شلوى، صرّف نفسك.":"سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
     $("jwho").innerHTML=opts(mine);renderAll();
     if(admin)subs.push(F.onSnapshot(F.collection(fs,"members"),s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));renderMembers()},()=>{}));
     listenMsgs(F,fs);
+    let sOff=()=>{};subs.push(()=>sOff());
+    subStreak=()=>{sOff();sOff=F.onSnapshot(F.query(F.collection(fs,"streak"),F.where("dn",">=",DN()-sWin+1)),s=>{strk=s.docs.map(d=>({id:d.id,...d.data()})).filter(o=>Number.isInteger(o.dn)&&Number.isInteger(o.by)&&Number.isInteger(o.n)&&typeof o.th==="string");renderStreak();renderFlock();badges();notifyNew()},()=>{})};
+    subStreak();
     subs.push(F.onSnapshot(F.collection(fs,"kitty"),s=>{kits=s.docs.map(d=>({id:d.id,...d.data()})).filter(o=>typeof o.title==="string"&&Number.isInteger(o.amount));renderKits();badges();notifyNew()},()=>{}));
     subs.push(F.onSnapshot(F.collection(fs,"important"),s=>{imps=s.docs.map(d=>({id:d.id,...d.data()})).filter(o=>typeof o.date==="string"&&typeof o.title==="string");renderImps();badges();notifyNew()},()=>{}));
     subs.push(F.onSnapshot(F.collection(fs,"outings"),s=>{outs=s.docs.map(d=>({id:d.id,...d.data()})).filter(o=>typeof o.date==="string"&&typeof o.title==="string");renderOuts()},()=>{}));
