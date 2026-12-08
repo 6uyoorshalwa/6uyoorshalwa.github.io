@@ -382,7 +382,7 @@ textarea,input[type=text],input[type=number]{width:100%;font:inherit;font-size:1
   <p class="note">صوّر صورة كل يوم وكبّر نارك. إذا فات يوم بدون صورة تطفى النار وترجع من الصفر. <span class="sm">(اليوم يقفل 12 الليل بتوقيت السعودية، والساعة 9 يجيك إيميل إذا ما صوّرت)</span></p>
   <div class="smine" id="smine" role="status"></div>
   <form class="pane" id="sform" hidden>
-    <label for="sfile">صورة اليوم 📸</label><input id="sfile" type="file" accept="image/*" required>
+    <label for="sfile">صور اليوم 📸 <span class="sm">(تقدر تختار أكثر من صورة، لين 10 باليوم)</span></label><input id="sfile" type="file" accept="image/*" multiple required>
     <label for="scap">وش فيها؟ <span class="sm">(اختياري)</span></label><input id="scap" type="text" maxlength="120">
     <button class="go btn" type="submit">ارفع صورة اليوم</button>
   </form>
@@ -911,7 +911,7 @@ let strk=[],sWin=7,subStreak=()=>{};
 // n محفوظ مع كل صورة (والقواعد تتأكد إنه = نار أمس + 1)، فنارك الحين هي صورة اليوم أو أمس
 const sRun=i=>{const d=DN(),t=strk.find(s=>s.by===i&&s.dn===d)||strk.find(s=>s.by===i&&s.dn===d-1);return {n:t?t.n:0,today:!!t&&t.dn===d}};
 function renderStreak(){const d=DN(),bird=mine!==null&&mine!==STAFF,r=bird?sRun(mine):null,box=$("smine");
-  $("sform").hidden=!bird;$("sform").querySelector("button").textContent=r&&r.today?"غيّر صورة اليوم":"ارفع صورة اليوم";
+  $("sform").hidden=!bird;$("sform").querySelector("button").textContent=r&&r.today?"أضف صور ثانية لليوم":"ارفع صور اليوم";
   if(r){const ms=(d+1)*864e5-108e5-Date.now(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);
     box.className="smine"+(r.today?" ok":r.n?" warn":"");
     box.innerHTML=r.today?`🔥 <b>${r.n}</b> ${r.n===1?"يوم":"أيام"} ورا بعض — صوّرت اليوم ✅ كفو`:r.n?`⚠️ نارك 🔥 <b>${r.n}</b> بتطفى بعد ${h} ساعة و${m} دقيقة. صوّر الحين!`:"ما عندك نار لين الحين. صوّر اليوم وابدأ 🔥"}
@@ -929,17 +929,25 @@ function streakAlarm(n){if(!("Notification" in window)||Notification.permission!
   if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(g=>g.showNotification("الستريك بيروح ⚠️",o));else try{new Notification("الستريك بيروح ⚠️",o)}catch(e){}}
 setInterval(renderStreak,60000);
 $("smore").onclick=()=>{sWin+=7;subStreak()};
-$("sform").onsubmit=async e=>{e.preventDefault();if(!FB||mine===null||mine===STAFF)return;const f=$("sfile").files[0];if(!f){$("smsg").textContent="اختر صورة أول.";return}
-  $("smsg").textContent="جاري رفع صورة اليوم…";
-  try{const d=DN(),id=d+"_"+mine,y=strk.find(s=>s.by===mine&&s.dn===d-1),img=await shrink(f,1080),th=await shrink(f,360);
-    const b=FB.writeBatch(fsdb);b.set(FB.doc(fsdb,"streak",id),{dn:d,by:mine,n:y?y.n+1:1,th,cap:$("scap").value.trim().slice(0,120),at:Date.now()});b.set(FB.doc(fsdb,"streakimg",id),{img});await b.commit();
-    $("sfile").value="";$("scap").value="";$("smsg").textContent=`انرفعت 🔥 ${y?y.n+1:1}`}
-  catch(err){$("smsg").textContent="ما انرفعت، جرّب مرة ثانية."}};
+// أول صورة باليوم (k=1، id "اليوم_الطير") هي اللي تحسب النار، والباقي (k=2..10) ياخذ نفس الرقم
+$("sform").onsubmit=async e=>{e.preventDefault();if(!FB||mine===null||mine===STAFF)return;const fs=[...$("sfile").files];if(!fs.length){$("smsg").textContent="اختر صورة أول.";return}
+  const d=DN(),mineToday=()=>strk.filter(s=>s.by===mine&&s.dn===d),used=new Set(mineToday().map(s=>s.k||1)),free=[1,2,3,4,5,6,7,8,9,10].filter(k=>!used.has(k));
+  if(!free.length){$("smsg").textContent="وصلت 10 صور اليوم، كفاية 😄";return}
+  const day=mineToday().find(s=>(s.k||1)===1),y=strk.find(s=>s.by===mine&&s.dn===d-1&&(s.k||1)===1)||strk.find(s=>s.by===mine&&s.dn===d-1);
+  let n=day?day.n:y?y.n+1:1,ok=0;const cap=$("scap").value.trim().slice(0,120),L=fs.slice(0,free.length);
+  for(const f of L){const k=free[ok],id=d+"_"+mine+(k>1?"_"+k:"");$("smsg").textContent=`جاري رفع الصورة ${ok+1} من ${L.length}…`;
+    try{const img=await shrink(f,1080),th=await shrink(f,360),b=FB.writeBatch(fsdb);b.set(FB.doc(fsdb,"streak",id),{dn:d,by:mine,n,k,th,cap:ok?"":cap,at:Date.now()});b.set(FB.doc(fsdb,"streakimg",id),{img});await b.commit();ok++}
+    catch(err){break}}
+  $("smsg").textContent=ok===L.length?`انرفعت ${ok===1?"الصورة":ok+" صور"} 🔥 ${n}${fs.length>L.length?" (الباقي فوق حد الـ10 باليوم)":""}`:ok?`انرفع ${ok} من ${L.length}، جرّب الباقي مرة ثانية.`:"ما انرفعت، جرّب مرة ثانية.";
+  if(ok){$("sfile").value="";$("scap").value=""}};
 $("sdays").onclick=async e=>{const z=e.target.closest("[data-sfull]");
   if(z){$("dlgImg").src=z.src;$("dlg").showModal();try{const s=await FB.getDoc(FB.doc(fsdb,"streakimg",z.dataset.sfull));if(s.exists()&&okPic(s.data().img))$("dlgImg").src=s.data().img}catch(err){}return}
   const b=e.target.closest("[data-srm]");if(!b||!FB||mine===null)return;
-  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية";return}
-  try{const w=FB.writeBatch(fsdb);w.delete(FB.doc(fsdb,"streakimg",b.dataset.srm));w.delete(FB.doc(fsdb,"streak",b.dataset.srm));await w.commit()}catch(err){$("smsg").textContent="ما انمسحت، جرّب مرة ثانية."}};
+  const s=strk.find(x=>x.id===b.dataset.srm);if(!s)return;
+  // أول صورة باليوم عليها النار، فلو انمسحت تنمسح معها صور اليوم كلها عشان العداد ما يخرب
+  const ids=(s.k||1)>1?[s.id]:strk.filter(x=>x.by===s.by&&x.dn===s.dn).map(x=>x.id);
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=ids.length>1?"متأكد؟ هذي أول صورة، بتنمسح كل صور اليوم":"متأكد؟ اضغط مرة ثانية";return}
+  try{const w=FB.writeBatch(fsdb);for(const id of ids){w.delete(FB.doc(fsdb,"streakimg",id));w.delete(FB.doc(fsdb,"streak",id))}await w.commit()}catch(err){$("smsg").textContent="ما انمسحت، جرّب مرة ثانية."}};
 let myEmail="";
 const renderAll=()=>{renderFlock();renderStreak();renderCheck();renderJokes();renderPoems();renderPics();renderOuts();badges();notifyNew()};
 for(const id of ["jlist","jworst","polist","plist"])$(id).onclick=async e=>{
